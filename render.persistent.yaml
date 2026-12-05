@@ -1,0 +1,25 @@
+# Optional paid configuration. Deploy only after selecting the paid plan.
+services:
+  - type: web
+    name: zip-drop-w3nir
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: archives
+      mountPath: /var/data
+      sizeGB: 10
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data/zip-drop
+      - key: MAX_UPLOAD_MB
+        value: "500"
+      - key: MAX_STORAGE_MB
+        value: "9000"
+      - key: STORAGE_PERSISTENT
+        value: "true"

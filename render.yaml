@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: zip-drop-w3nir
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MAX_UPLOAD_MB
+        value: "500"
+      - key: MAX_STORAGE_MB
+        value: "5000"
+      - key: STORAGE_PERSISTENT
+        value: "false"
